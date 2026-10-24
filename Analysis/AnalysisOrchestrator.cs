@@ -1,12 +1,10 @@
 using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace ProjectContextAnalyser
 {
-    static class AnalysisOrchestrator
+    internal static class AnalysisOrchestrator
     {
-        public static void Run(List<ProjectFile> projectFiles, JsonConfiguration config)
+        internal static void Run(List<ProjectFile> projectFiles, JsonConfiguration config)
         {
             
             StringBuilder sb = new();

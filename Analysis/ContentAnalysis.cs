@@ -1,12 +1,10 @@
 using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace ProjectContextAnalyser
 {
-    static class ContentAnalysis
+    internal static class ContentAnalysis
     {
-        public static void Run(StringBuilder sb, List<ProjectFile> orderedProjectFiles, JsonConfiguration config)
+        internal static void Run(StringBuilder sb, List<ProjectFile> orderedProjectFiles, JsonConfiguration config)
         { 
             //To do:
             // - add separations between files

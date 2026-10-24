@@ -1,12 +1,8 @@
-using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-
 namespace ProjectContextAnalyser
 {
-    static class PreAnalysisFiltering
+    internal static class PreAnalysisFiltering
     {
-        public static List<ProjectFile> FilterIgnoredProjectFiles(List<ProjectFile> projectFiles, ProcessedJsonConfiguration config)
+        internal static List<ProjectFile> FilterIgnoredProjectFiles(List<ProjectFile> projectFiles, ProcessedJsonConfiguration config)
         {
             List<ProjectFile> filteredOutput = new();
 

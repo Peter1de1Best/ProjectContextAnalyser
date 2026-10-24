@@ -1,12 +1,10 @@
-﻿using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
+﻿using System.Text.Json;
 
 namespace ProjectContextAnalyser
 {
-    class Program
+    internal static class Program
     {
-        static void Main(string[] args)
+        internal static void Main(string[] args)
         {
             RetrievedInputInformation info = GetConfigurationFromInputs(args);
 
@@ -36,7 +34,7 @@ namespace ProjectContextAnalyser
 
         }
 
-        static RetrievedInputInformation GetConfigurationFromInputs(string[] args)
+        private static RetrievedInputInformation GetConfigurationFromInputs(string[] args)
         {
             RetrievedInputInformation info = new();
             
@@ -60,7 +58,7 @@ namespace ProjectContextAnalyser
             return info;
         }
         
-        static List<ProjectFile> GetProjectFileInformation(JsonConfiguration configuration)
+        private static List<ProjectFile> GetProjectFileInformation(JsonConfiguration configuration)
         {
             string projectFolderPath = configuration.ProjectFolderPath;
 

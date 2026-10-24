@@ -1,13 +1,9 @@
-using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-
 namespace ProjectContextAnalyser
 {
-    class ConfigurationPreprocessing
+    internal static class ConfigurationPreprocessing
     {
         
-        public static JsonConfiguration PreProcess(JsonConfiguration configuration)
+        internal static JsonConfiguration PreProcess(JsonConfiguration configuration)
         {
             configuration.ProcessedConfig.ProcOutputFileName = GetOutputFileName(configuration);
             configuration.ProcessedConfig.ProcMode = GetOutputMode(configuration);
@@ -18,7 +14,7 @@ namespace ProjectContextAnalyser
             return configuration;
         }
 
-        static string GetOutputFileName(JsonConfiguration configuration)
+        private static string GetOutputFileName(JsonConfiguration configuration)
         {
             string outputFileName = configuration.Output!.OutputFileName!; // Validation elsewhere guarantees Output and OutputFileName are not null.
 
@@ -30,7 +26,7 @@ namespace ProjectContextAnalyser
             return outputFileName;
         }
 
-        static OutputMode GetOutputMode(JsonConfiguration configuration)
+        private static OutputMode GetOutputMode(JsonConfiguration configuration)
         {
             string? mode = configuration.Output?.Mode;
 
@@ -42,7 +38,7 @@ namespace ProjectContextAnalyser
             return Enum.Parse<OutputMode>(mode);
         }
         
-        static IgnoreMode GetOutputIgnoreMode(JsonConfiguration configuration)
+        private static IgnoreMode GetOutputIgnoreMode(JsonConfiguration configuration)
         {
             string? ignoreMode = configuration.Output?.IgnoreMode;
 
@@ -54,7 +50,7 @@ namespace ProjectContextAnalyser
             return Enum.Parse<IgnoreMode>(ignoreMode);
         }
 
-        static List<string> PreProcessIgnoredDirectories(JsonConfiguration configuration)
+        private static List<string> PreProcessIgnoredDirectories(JsonConfiguration configuration)
         {
             List<string> preprocIgnorePaths = new();
 
@@ -77,7 +73,7 @@ namespace ProjectContextAnalyser
             return preprocIgnorePaths;
         }
 
-        static List<IgnoredFile> PreProcessIgnoredFiles(JsonConfiguration configuration)
+        private static List<IgnoredFile> PreProcessIgnoredFiles(JsonConfiguration configuration)
         {
             List<IgnoredFile> output = new();
 

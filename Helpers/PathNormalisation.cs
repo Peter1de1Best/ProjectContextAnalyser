@@ -4,9 +4,9 @@ using System.Text.RegularExpressions;
 
 namespace ProjectContextAnalyser
 {
-    static class PathNormalisation
+    internal static class PathNormalisation
     {
-        public static string NormaliseIgnorePath(string input)
+        internal static string NormaliseIgnorePath(string input)
         {
             string returnString = GeneralPathNormalise(input);
 
@@ -18,7 +18,7 @@ namespace ProjectContextAnalyser
             return returnString;
         }
 
-        public static string GeneralPathNormalise(string input)
+        internal static string GeneralPathNormalise(string input)
         {
             string returnString;
             returnString = Regex.Replace(input, @"\\+","\\");

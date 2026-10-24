@@ -1,12 +1,8 @@
-using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-
 namespace ProjectContextAnalyser
 {
-    class ConfigurationValidation
+    internal static class ConfigurationValidation
     {
-        public static bool Validate(RetrievedInputInformation inputInfo)
+        internal static bool Validate(RetrievedInputInformation inputInfo)
         {
             JsonConfiguration? configuration = inputInfo.Config;
 
@@ -42,7 +38,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigProjFoldPath(JsonConfiguration configuration, bool validationIndicatesError, string configFileName)
+        private static bool ValidateInputConfigProjFoldPath(JsonConfiguration configuration, bool validationIndicatesError, string configFileName)
         {
             if (string.IsNullOrWhiteSpace(configuration.ProjectFolderPath))
             {
@@ -58,14 +54,14 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
         
-        static bool ValidateInputConfigIsProgrammingProject(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigIsProgrammingProject(JsonConfiguration configuration, bool validationIndicatesError)
         {
             // IsProgrammingProject is a boolean and therefore requires
             // no additional validation after successful deserialization.
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigInclExt(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigInclExt(JsonConfiguration configuration, bool validationIndicatesError)
         {
             if (configuration.IncludedExtensions == null)
             {
@@ -81,7 +77,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigIgnDir(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigIgnDir(JsonConfiguration configuration, bool validationIndicatesError)
         {
             // IgnoredDirectories is optional by design.
             // For now, leaving this field out or having it as an empty list is considered valid.
@@ -89,7 +85,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigIgnFil(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigIgnFil(JsonConfiguration configuration, bool validationIndicatesError)
         {
             // IgnoredFiles is optional by design.
             // For now, leaving this field out or having it as an empty list is considered valid.
@@ -97,7 +93,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigOutput(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigOutput(JsonConfiguration configuration, bool validationIndicatesError)
         {
             if (configuration.Output == null)
             {
@@ -115,7 +111,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigOutputFileName(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigOutputFileName(JsonConfiguration configuration, bool validationIndicatesError)
         {
             if (configuration.Output!.OutputFileName == null) // Validation elsewhere guarantees Output is not null. 
             {
@@ -147,7 +143,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigOutputMode(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigOutputMode(JsonConfiguration configuration, bool validationIndicatesError)
         {
             string? thisMode = configuration.Output?.Mode;
 
@@ -159,6 +155,8 @@ namespace ProjectContextAnalyser
             }
             else
             {
+                // Using GetNames because performance impact is negligible here, 
+                // and this way, it explicitly states we are checking thisMode against the valid names.
                 string[] validOutputModes = Enum.GetNames<OutputMode>();
                 
                 if (!validOutputModes.Contains(thisMode))
@@ -173,7 +171,7 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static bool ValidateInputConfigIgnoreMode(JsonConfiguration configuration, bool validationIndicatesError)
+        private static bool ValidateInputConfigIgnoreMode(JsonConfiguration configuration, bool validationIndicatesError)
         {
             string? thisIgnoreMode = configuration.Output?.IgnoreMode;
 
@@ -185,6 +183,8 @@ namespace ProjectContextAnalyser
             }
             else
             {
+                // Using GetNames because performance impact is negligible here, 
+                // and this way, it explicitly states we are checking thisMode against the valid names.
                 string[] validIgnoreModes = Enum.GetNames<IgnoreMode>();
 
                 if (!validIgnoreModes.Contains(thisIgnoreMode))
@@ -199,12 +199,12 @@ namespace ProjectContextAnalyser
             return validationIndicatesError;
         }
 
-        static void ValidateConfigurationWarnings(JsonConfiguration configuration)
+        private static void ValidateConfigurationWarnings(JsonConfiguration configuration)
         {
             WarnForUnrecognizedProgrammingExtensions(configuration);
         }
 
-        static void WarnForUnrecognizedProgrammingExtensions(JsonConfiguration configuration)
+        private static void WarnForUnrecognizedProgrammingExtensions(JsonConfiguration configuration)
         {
             if (configuration.IsProgrammingProject)
             {
