@@ -9,7 +9,8 @@
   "IgnoredDirectories": [
 
     "obj",
-    ".git"
+    ".git",
+    "notes"
   ],
 
   "IgnoredFiles": [
@@ -21,6 +22,6 @@
   "Output": {
     "Mode": "Full",
     "IgnoreMode": "Both",
-    "OutputFileName": "ProjectContext4.txt"
+    "OutputFileName": "ProjectContext5.txt"
   }
 }

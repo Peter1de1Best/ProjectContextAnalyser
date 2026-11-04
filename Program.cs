@@ -6,6 +6,8 @@ namespace ProjectContextAnalyser
     {
         internal static void Main(string[] args)
         {
+            Console.WriteLine("Starting project analysis...");
+            Console.WriteLine("...");
             RetrievedInputInformation info = GetConfigurationFromInputs(args);
 
             // validation
@@ -13,24 +15,29 @@ namespace ProjectContextAnalyser
 
             if (validationIndicatesError)
             {
+                WaitForExit();
                 return;
             }
 
             JsonConfiguration configuration = info.Config!;
 
-            
+            Console.WriteLine("Analysing project:");
+            Console.WriteLine($"{configuration.ProjectFolderPath}");
 
             configuration = ConfigurationPreprocessing.PreProcess(configuration); // Validation above guarantees configuration is not null here.
 
             List<ProjectFile> projectFiles = GetProjectFileInformation(configuration);
 
             AnalysisOrchestrator.Run(projectFiles, configuration);
+            
+            Console.WriteLine();
+            Console.WriteLine($"Wrote project analysis to:");
+            Console.WriteLine($"{configuration.ProcessedConfig.ProcOutputFileName}");
+            Console.WriteLine();
 
+            Console.WriteLine("Finished project analysis");
 
-
-           // Console.WriteLine($"Configuration file: {configFileName}");
-
-            // Console.WriteLine($"Project folder: {configuration.ProjectFolderPath}");
+            WaitForExit();
 
         }
 
@@ -92,5 +99,11 @@ namespace ProjectContextAnalyser
             return projectFiles;
         }
 
+        private static void WaitForExit()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Press any key to exit.");
+            Console.ReadKey();
+        }
     }
 }

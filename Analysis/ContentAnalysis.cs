@@ -9,6 +9,12 @@ namespace ProjectContextAnalyser
             //To do:
             // - add separations between files
             // - optimise catch part of try, catch control flow
+
+            sb.AppendLine();
+            sb.AppendLine();
+            sb.AppendLine("Content analysis:");
+            sb.AppendLine("================");
+            sb.AppendLine();
             
             for (int fileIndex = 0; fileIndex < orderedProjectFiles.Count; fileIndex++)
             {
@@ -17,14 +23,14 @@ namespace ProjectContextAnalyser
                 bool extensionNotIncluded = !config.IncludedExtensions!.Contains(thisFile.Extension);
                 bool extensionBinary = ApplicationConfiguration.BinaryExclusionForContentAnalysis.Contains(thisFile.Extension);
                 
-                sb.AppendLine($"File {thisFile.NameOnlyWithExtension}:");
+                sb.AppendLine($"File {thisFile.Path}{thisFile.NameOnlyWithExtension}:");
 
                 if (extensionBinary || extensionNotIncluded)
                 {
                     sb.AppendLine($"Content not printed, since this file has the extension {thisFile.Extension}, which:");
                     if (extensionBinary)
                     {
-                        sb.AppendLine("- in BinaryExclusionForContentAnalysis, in Application.Configuration.cs");
+                        sb.AppendLine("- is in BinaryExclusionForContentAnalysis, in Application.Configuration.cs");
                     }
                     
                     if (extensionNotIncluded)

@@ -10,6 +10,7 @@ namespace ProjectContextAnalyser
 
             //Inplement structure analysis here on theseProjectFiles
             sb.AppendLine("Structure analysis:");
+            sb.AppendLine("================");
             sb.AppendLine();
 
             if (orderedProjectFiles.Count > ApplicationConfiguration.FolderOverviewThreshold)

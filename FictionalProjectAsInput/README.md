@@ -1,0 +1,1 @@
+This is a fictioneel (test) project that can be used as input for the ProjectContextAnalyser.
