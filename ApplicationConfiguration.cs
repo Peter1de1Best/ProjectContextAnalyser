@@ -1,6 +1,6 @@
 namespace ProjectContextAnalyser
 {
-    internal class ApplicationConfiguration
+    internal static class ApplicationConfiguration
     {
         public const int FolderOverviewThreshold = 100;
         

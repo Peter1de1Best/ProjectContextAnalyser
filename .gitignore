@@ -27,3 +27,10 @@ artifacts/
 # OS-specifieke bestanden
 .DS_Store
 Thumbs.db
+
+# Generated analysis output
+Output*.txt
+ProjectContext*.txt
+
+# Local test input
+BasicInput_Test*.json
