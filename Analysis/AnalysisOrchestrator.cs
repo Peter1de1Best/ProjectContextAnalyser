@@ -22,7 +22,7 @@ namespace ProjectContextAnalyser
                 var orderedProjectFilesToUse = 
                     procConfig.IgnoreInStructure
                         ? PreAnalysisFiltering.FilterIgnoredProjectFiles(orderedFiles, procConfig)
-                        : projectFiles;
+                        : orderedFiles;
                     
 
                 StructureAnalysis.Run(sb, orderedProjectFilesToUse, config);
@@ -33,7 +33,7 @@ namespace ProjectContextAnalyser
                 var orderedProjectFilesToUse =
                     procConfig.IgnoreInContent
                         ? PreAnalysisFiltering.FilterIgnoredProjectFiles(orderedFiles, procConfig)
-                        : projectFiles;
+                        : orderedFiles;
 
                 ContentAnalysis.Run(sb, orderedProjectFilesToUse, config);
             }
