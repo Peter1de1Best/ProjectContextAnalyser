@@ -219,3 +219,22 @@ ProjectFile
 ├── NameOnlyWithExtension
 ├── NameOnlyWithoutExtension
 └── Extension
+
+
+# Design choices
+
+## Output Formats and Formatting — Design Decision
+**(Planned — not implemented yet)**
+
+ProjectContextAnalyser will always generate output using Markdown formatting conventions, regardless of the selected output format.
+
+Users will be able to choose whether the output is saved as `.txt`, `.md`, or both.
+
+**Why this approach?**
+
+- **AI compatibility:** Plain-text (`.txt`) files are widely supported by AI systems. Markdown formatting adds structure that can help AI systems interpret project context more effectively.
+- **Human readability:** Markdown files can be rendered in tools such as Visual Studio Code, making the project structure and file contents easier to navigate.
+- **Consistency:** Using the same Markdown-based structure for every output format avoids maintaining separate formatting implementations.
+- **Simplicity (KISS):** Markdown formatting is always applied; users only choose which output file format(s) to generate.
+
+In short: **One consistent Markdown-formatted output structure, with `.txt`, `.md`, or both as configurable output formats.**
